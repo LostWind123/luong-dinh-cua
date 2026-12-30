@@ -351,11 +351,18 @@ $('jump').onsubmit = e => {
 function resize() { if (busy) busy.stop ? busy.stop() : finish(busy, false); const p = want || shown(), old = fit(p), part = at.p === p ? at.s / old.n : 0; layout(); want = p; at = open(p); const n = fit(p).n; if (at.p === p && n > 1) at.s = Math.min(n - 1, Math.floor(part * n + .01)); draw(); }
 const setZoom = d => { const z = Math.max(0, Math.min(ZOOMS.length - 1, zoom + d)); if (z === zoom) return toast(d > 0 ? 'Đã là cỡ chữ lớn nhất.' : 'Đã là cỡ chữ nhỏ nhất.'); zoom = z; store.set('zoom', z); resize(); };
 $('smaller').onclick = () => setZoom(-1); $('bigger').onclick = () => setZoom(1);
-const paint = t => { root.dataset.theme = t; document.querySelector('[name=theme-color]').content = t === 'dark' ? '#14110f' : '#43322a'; };
-$('theme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', t); paint(t); };
-paint(store.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+const THEMES = { white: 'Trắng', cover: 'Bìa sách', ivory: 'Giấy ngà', rice: 'Đồng lúa', sky: 'Trời xanh', lotus: 'Hồng sen', grey: 'Xám dịu', dark: 'Tối ấm', night: 'Đêm xanh', black: 'Đen' };
+function paint(t) {
+  if (!THEMES[t]) t = 'white';
+  root.dataset.theme = t; document.querySelector('[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--desk').trim();
+  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === t));
+}
+$('themes').innerHTML = '<div>' + Object.entries(THEMES).map(([t, name]) => `<button data-pick="${t}"><i data-theme="${t}" aria-hidden="true">Aa</i>${name}</button>`).join('') + '</div>';
+$('theme').onclick = () => $('themes').showModal();
+$('themes').onclick = e => { const b = e.target.closest('[data-pick]'); if (b) { store.set('theme', b.dataset.pick); paint(b.dataset.pick); } else if (e.target === $('themes')) $('themes').close(); };
+paint(store.get('theme'));
 addEventListener('keydown', e => {
-  if (e.target.matches('input') || $('panel').open || $('photo').open || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  if (e.target.matches('input') || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
   const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
   if (k) { e.preventDefault(); turn(k); } else if (e.key === 'Home') go(1); else if (e.key === 'End') go(N);
 });
