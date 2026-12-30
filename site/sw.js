@@ -1,4 +1,4 @@
-const V = 'ca0b7e75f1';       // tools/build.py replaces this with a hash of the site
+const V = '1f3ced7bde';       // tools/build.py replaces this with a hash of the site
 const SHELL = ['./', 'app.css', 'app.js', 'fonts/serif.woff2', 'fonts/title.woff2', 'data/meta.json'];
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => clients.claim())));

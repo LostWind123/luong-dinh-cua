@@ -209,13 +209,19 @@ function move(to, dir) {
   if (lite) { swing(to, dir); return; }
   busy = Turn(to, dir); settle(busy, true);
 }
-let ask = 0;
+let ask = 0, waiting = -1, owed = 0;     // turns asked for while their pages are still loading are owed, not lost
 async function turn(dir) {
   want = 0;
+  if (waiting === ask) { owed += dir; return; }
   if (busy && busy.stop) busy.stop();
   const p = shown(), id = ++ask;
-  if (!ready(p - 3, p + 5)) { try { await need(p - 3, p + 5); } catch { if (!ready(p - 2, p + 3)) return toast('Không tải được trang. Hãy kiểm tra kết nối mạng.'); } if (id !== ask) return; }
-  move(step(dir), dir);
+  if (ready(p - 3, p + 5)) return move(step(dir), dir);
+  waiting = id; owed = dir;
+  try { await need(p - 3, p + 5); } catch { if (id === ask && !ready(p - 2, p + 3)) { waiting = -1; return toast('Không tải được trang. Hãy kiểm tra kết nối mạng.'); } }
+  if (id !== ask) return;
+  waiting = -1; if (!owed) return;
+  const d = Math.sign(owed); let n = Math.abs(owed);
+  move(step(d), d); while (--n > 0) turn(d);
 }
 async function go(p) {
   const id = ++ask; p = Math.max(1, Math.min(N, p));
