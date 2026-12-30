@@ -1,0 +1,31 @@
+TT	KHÂU CANH TÁC	CÔNG VIỆC ĐỒNG ÁNG
+
+2	Ươm mạ	- Chọn lọc hạt giống
+- Xử lý hạt giống
+- Ngâm ủ hạt giống
+- Gieo
+- Phòng trừ sâu bệnh
+- Chăm sóc, bón thúc
+
+3	Chuẩn bị đất cấy	- Tưới nước
+- Cày, bừa
+- Củng cố bờ
+- Bón phân lót
+
+4	Cấy	- Nhổ mạ, bỏ mạ
+- Cấy
+- Dặm cây chết
+
+5	Chăm bón	- Bón thúc
+- Làm cỏ sục bùn
+
+6	Điều hòa nước	- Tu sửa bờ
+- Tưới, tháo nước
+
+7	Phòng trừ sâu bệnh	- Vệ sinh ruộng mạ, bờ
+- Phun thuốc, bẫy bướm
+
+8	Thu hoạch	- Gặt
+- Vận chuyển
+- Đập, tuốt
+- Phơi, quạt

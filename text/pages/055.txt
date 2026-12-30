@@ -1,0 +1,17 @@
+Quá trình sản xuất một loại cây trồng là trình tự của một số công việc đồng áng.
+
+Mỗi công việc đồng áng muốn phát huy được tác dụng của nó phải được thực hiện đúng lúc, tức là đúng thời vụ và đúng cách, tức là đúng kỹ thuật.
+
+Bất cứ một công việc đồng áng nào đều có một thời kỳ thực hiện nhất định và trong quá trình thực hiện, đòi hỏi một chất lượng lao động và một yêu cầu kỹ thuật nhất định.
+
+Cũng có thể nói, một công việc đồng áng được thực hiện đúng lúc và đúng cách là một biện pháp kỹ thuật tiên tiến.
+
+Tuy nhiên, nếu một công việc đồng áng được thực hiện đúng thời vụ nhưng không đúng kỹ thuật thì tác dụng sẽ kém đi. Ngược lại, nếu thực hiện không đúng thời vụ, thì dù cho có đúng kỹ thuật đến đâu, kết quả cũng rất hạn chế, thậm chí có khi còn có hại.
+
+Ví dụ: Đối với việc làm cỏ sục bùn cho lúa nước trong vụ mùa, sau khi cấy 25 ngày phải làm cỏ xong ít nhất là 2 lượt, còn việc làm cỏ đúng kỹ thuật là khi làm cỏ, ruộng phải có nước vừa phải, làm kỹ, đều và sục bùn sâu.
+
+Nếu sau khi cấy 25 ngày mới bắt đầu làm cỏ, thì ảnh hưởng của việc làm cỏ sục bùn sẽ kém đi. Hoặc làm cỏ tuy đúng lúc, nhưng khi làm cỏ, ruộng khô cạn, hay quá nhiều nước, thì tác dụng của việc làm cỏ cũng bị hạn chế.
+
+Trong sản xuất nông nghiệp không những việc gieo cấy có tính chất thời vụ và yêu cầu kỹ thuật, mà toàn bộ các công việc đồng áng trong quá trình sản xuất một loại cây trồng đều có tính chất thời vụ và yêu cầu kỹ thuật rất chặt chẽ.
+
+Mặt khác, nếu đối với một công việc đồng áng nào đó,

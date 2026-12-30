@@ -1,0 +1,25 @@
+Bảng 7
+
+Ví dụ: Lịch kiểm tra việc chuẩn bị và thực hiện các
+
+kế hoạch sản xuất của huyện
+
+Tháng 1: - 10-1: Kiểm tra tình hình và tiến độ cấy chiêm, trồng khoai lang đông xuân, gieo mạ xuân, trồng rau, trồng ngô đông xuân.
+
+- 20-1: Kiểm tra tình hình và tiến độ cấy chiêm, trồng khoai lang đông xuân, gieo mạ xuân, trồng rau và tình hình chuẩn bị vụ khoai lang mùa, lạc xuân.
+
+- 30-1: Kiểm tra tình hình và tiến độ cấy chiêm, gieo mạ lúa xuân.
+
+Tháng 2: - 10-2: Kiểm tra tình hình và tiến độ trồng khoai lang mùa, lạc xuân, làm cỏ vun xới khoai lang đông xuân, mạ lúa xuân và việc chuẩn bị đất cấy lúa xuân, gieo điền thanh giống.
+
+- 20-2: Kiểm tra tình hình và tiến độ bón thúc, làm cỏ sục bùn lúa chiêm, gieo điền thanh, cấy lúa xuân.
+
+- 28-2: Kiểm tra tình hình và tiến độ bón thúc, làm cỏ sục bùn lúa chiêm, gieo điền thanh, cấy lúa xuân.
+
+Tháng 3: - 10-3: Kiểm tra tình hình và tiến độ bón thúc, làm cỏ lúa chiêm, lúa xuân, gieo điền thanh, làm phân bón.
+
+- 20-3: Kiểm tra tình hình về tiến độ bón thúc, làm cỏ lúa chiêm, lúa xuân, gieo điền thanh, làm phân bón.
+
+- 30-3: Kiểm tra tình hình và tiến độ bón thúc, làm cỏ lúa chiêm, lúa xuân, gieo điền thanh.
+
+Tháng 4: - 10-4: Kiểm tra tình hình chuẩn bị vụ lúa thu, tình hình lúa chiêm, lúa xuân, khoai, lạc, ngô.

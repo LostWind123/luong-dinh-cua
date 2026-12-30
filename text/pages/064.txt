@@ -1,0 +1,19 @@
+đợt cấy từ giữa tháng 1 dương lịch đến cuối tháng 1 dương lịch là 55 ngày tuổi. Mỗi đợt gieo, đủ để cấy 6 đến 8 hôm.
+
+Sau đây là cách tính lịch gieo cấy lúa chiêm:
+
+Ví dụ: Hợp tác xã P.L. có 340 mẫu Bắc Bộ lúa chiêm. Thường xuyên có thể huy động một cách chắc chắn 200 người cấy. Bình quân mỗi lao động mỗi ngày cấy chăng dây thẳng hàng được nửa sào (180m²), tức là mỗi ngày hợp tác xã có thể cấy 10 mẫu Bắc Bộ. Với diện tích 340 mẫu có thể hoàn thành trong 34 ngày, nếu không có gì bất trắc. Quy định mỗi đợt gieo mạ đủ để cấy trong 6 hôm. Ngày bắt đầu xuống cấy là 25 tháng 12 dương lịch.
+
+Theo Bảng tính lịch gieo cấy lúa chiêm (xem bảng 4) với mạ 50 ngày tuổi, nếu cấy ngày 25 tháng 12 dương lịch, thì phải gieo mạ ngày 5 tháng 11 dương lịch (đường gạch nối từ cột gieo mạ đến cột biểu thị mạ 50 ngày tuổi). Mỗi đợt mạ gieo đủ để cấy trong 6 hôm, thì:
+
+- Đợt 1 gieo ngày 5 tháng 11 dương lịch, để cấy từ 25 đến 30 tháng 12 dương lịch.
+
+- Đợt 2 gieo ngày 11 tháng 11 dương lịch, để cấy từ 31 tháng 12 đến 5 tháng 1 dương lịch.
+
+- Đợt 3 gieo ngày 17 tháng 11 dương lịch, để cấy từ 6 đến 11 tháng 1 dương lịch.
+
+- Đợt 4 gieo ngày 18 tháng 11 dương lịch, để cấy từ 12 đến 17 tháng 1 dương lịch.
+
+- Đợt 5 gieo ngày 24 tháng 11 dương lịch, để cấy từ 18 đến 23 tháng 1 dương lịch.
+
+- Đợt 6 gieo ngày 30 tháng 11 dương lịch, để cấy từ 24 đến 27 tháng 1 dương lịch.

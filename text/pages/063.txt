@@ -1,0 +1,23 @@
+Bảng 3.
+
+Thời gian sinh trưởng (từ khi gieo đến lúc thu hoạch của giống lúa)	Tuổi mạ và số ngày cấy trong mỗi đợt gieo	Giống lúa
+
+92-95 ngày	18 19	Giống Nông Nghiệp 1, Nam Ninh
+
+100-110 ngày	20 21	Giống 127
+
+120-130 ngày	22 23 24	Giống Chiêm Trăng
+
+130-140 ngày	25 26 27 28	Giống mố, giống lốc
+
+140-150 ngày	30 31 32 33 34	Giống Mộc Tuyền, Di Hương
+
+150-170 ngày	35 36 37 38 39	Giống 813, 828,...
+
+Ghi chú: Những giống lúa có thời gian sinh trưởng từ 140 ngày trở lên, thông thường là những giống lúa có thời kỳ trỗ tương đối cố định. Đối với những giống lúa này, nếu tính thời gian sinh trưởng thì không chính xác lắm.
+
+Theo bảng trên, ví dụ đối với giống lúa Nông Nghiệp 1, trong vụ thu có thời gian sinh trưởng 95 ngày, thì mỗi đợt gieo, nên gieo đủ để cấy trong 2 ngày, nghỉ 1 ngày rồi lại gieo đợt khác, ngày thứ 18 bắt đầu nhổ cấy.
+
+Đối với giống Quyết Tiến (828), mỗi đợt gieo nên gieo đủ để cấy trong 5 hôm, ngày thứ 35 bắt đầu nhổ cấy, nghỉ 4 ngày lại gieo một đợt khác.
+
+Đối với lúa chiêm, ở đồng bằng, ở những ruộng chân vàn, những đợt cấy từ cuối tháng 12 đến giữa tháng 1 dương lịch nên quy định tuổi mạ 50 ngày thì bắt đầu nhổ cấy và những

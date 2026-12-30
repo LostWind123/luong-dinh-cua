@@ -1,0 +1,17 @@
+2. Quy trình sản xuất và tiêu chuẩn kỹ thuật đối với các loại cây trồng ở hợp tác xã
+
+Bất cứ một loại cây trồng nào cũng đòi hỏi một số khâu canh tác nhất định. Ví dụ: Đối với lúa nước cần chuẩn bị đất mạ, ươm mạ, chuẩn bị đất cấy, cấy, làm cỏ sục bùn, chăm bón, tưới nước, phòng trừ sâu bệnh, thu hoạch, v.v..
+
+Mỗi khâu canh tác lại bao gồm một số công việc đồng áng. Ví dụ: Đối với khâu ươm mạ cần củng cố bờ, tát nước, cày, bừa, bón phân lót, lên luống mạ, v.v..
+
+Mỗi công việc đồng áng được khoán với một số công điểm nhất định trên một đơn vị diện tích (sào). Cần có toàn bộ bảng khoán công điểm trên đơn vị diện tích (sào) đối với một loại cây trồng, trong suốt vụ sản xuất. Quy trình sản xuất chính là trình tự các công việc đồng áng của từng khâu canh tác, với số công điểm khoán trên đơn vị sào.
+
+Tuy nhiên, mỗi công việc đồng áng trong quá trình sản xuất đối với một loại cây trồng, trong một vụ sản xuất nhất định, đòi hỏi một thời kỳ thực hiện nhất định với một chất lượng lao động và một yêu cầu kỹ thuật nhất định, tức là tiêu chuẩn kỹ thuật.
+
+Không thỏa mãn một trong ba yêu cầu này (thời gian, chất lượng và kỹ thuật) thì tác dụng của công việc đồng áng sẽ kém đi, hoặc không còn nữa.
+
+Ví dụ: Đối với công việc làm cỏ sục bùn của lúa mùa thì yêu cầu đặt ra là:
+
+- Thời kỳ thực hiện: hai lần làm cỏ sục bùn trong thời gian 25 ngày sau khi cấy.
+
+- Chất lượng lao động: kỹ, đều, sâu bùn.
