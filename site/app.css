@@ -1,17 +1,19 @@
 @font-face{font-family:Book;src:url(fonts/serif.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Title;src:url(fonts/title.woff2) format("woff2");font-display:swap}
 
-/* themes: a data-theme on any element recolours it, so the picker's swatches show the real colours */
-:root,[data-theme=white]{--desk:#dfe2e6;--desk2:#c8cdd3;--on:#20252a;--dim:#505860;--sun:#bd2430;--onsun:#ffffff;--paper:#ffffff;--edge:#d5d9de;--ink:#1b1d20;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32;color-scheme:light}
-[data-theme=cover]{--desk:#43322a;--desk2:#5f4a3e;--on:#f3e7d3;--dim:#c3ad98;--sun:#f6d55c;--onsun:#33241b;--paper:#fffdf7;--edge:#e4dccb;--ink:#26201c;--soft:#6d6259;--red:#c2272f;--rule:#cfc4b2;--sel:#f6d55c;--sh:60,35,15;color-scheme:light}
-[data-theme=ivory]{--desk:#d8c6a3;--desk2:#c4af87;--on:#33261a;--dim:#5d4a33;--sun:#84431b;--onsun:#ffffff;--paper:#f6ebd3;--edge:#dccba8;--ink:#33281d;--soft:#6b5a45;--red:#9c2f1c;--rule:#cdb990;--sel:#eec77a;--sh:70,45,15;color-scheme:light}
-[data-theme=rice]{--desk:#2c4a35;--desk2:#41634b;--on:#e9f2df;--dim:#a9c3a6;--sun:#edcb4c;--onsun:#23331f;--paper:#f0f5e6;--edge:#ccd9bd;--ink:#1d291f;--soft:#55654f;--red:#a3371d;--rule:#bccbab;--sel:#f0d566;--sh:20,45,20;color-scheme:light}
-[data-theme=sky]{--desk:#22405e;--desk2:#365878;--on:#e6f0fa;--dim:#a5c0da;--sun:#93cdf5;--onsun:#10283d;--paper:#eff5fb;--edge:#c9d8e6;--ink:#18232e;--soft:#52616f;--red:#1c5f9c;--rule:#b7c8d8;--sel:#a9d8f8;--sh:10,30,55;color-scheme:light}
-[data-theme=lotus]{--desk:#6a3044;--desk2:#874a5f;--on:#fbe8ec;--dim:#dbb0bb;--sun:#f8bcc8;--onsun:#4a1829;--paper:#fdf1f3;--edge:#ecd0d6;--ink:#2d1c21;--soft:#73575f;--red:#b0214a;--rule:#dfbfc7;--sel:#f9bfcb;--sh:70,15,35;color-scheme:light}
-[data-theme=grey]{--desk:#4b4f52;--desk2:#64696d;--on:#eceeee;--dim:#c0c5c7;--sun:#f0d264;--onsun:#2a2718;--paper:#dedfdc;--edge:#c1c3bf;--ink:#222423;--soft:#52565a;--red:#96222a;--rule:#b0b3af;--sel:#f0d264;--sh:20,22,24;color-scheme:light}
-[data-theme=dark]{--desk:#14110f;--desk2:#2b2520;--on:#e2d7c6;--dim:#9b8c7d;--sun:#f6d55c;--onsun:#33241b;--paper:#211c19;--edge:#3a322c;--ink:#ddd2c3;--soft:#a39686;--red:#f08a7e;--rule:#4a413a;--sel:#5c4a14;--sh:0,0,0;color-scheme:dark}
-[data-theme=night]{--desk:#0c131d;--desk2:#212d3d;--on:#d6e2f0;--dim:#8da0b5;--sun:#8fc4f2;--onsun:#0e2235;--paper:#16202d;--edge:#2c3a4b;--ink:#cfdae6;--soft:#92a3b5;--red:#8fc4f2;--rule:#364658;--sel:#2c5a86;--sh:0,0,0;color-scheme:dark}
-[data-theme=black]{--desk:#000000;--desk2:#262626;--on:#d0d0d0;--dim:#949494;--sun:#d0d0d0;--onsun:#111111;--paper:#000000;--edge:#2e2e2e;--ink:#bdbdbd;--soft:#8f8f8f;--red:#e98a80;--rule:#3a3a3a;--sel:#4d4d4d;--sh:0,0,0;color-scheme:dark}
+/* themes: the page is always light with dark text, as printed; only the surroundings are light or dark.
+   A data-theme on any element recolours it, so the picker's swatches show the real colours. */
+:root{color-scheme:light}
+:root,[data-theme=white]{--desk:#dfe2e6;--desk2:#c8cdd3;--on:#20252a;--dim:#505860;--sun:#bd2430;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
+[data-theme=ivory]{--desk:#d8c6a3;--desk2:#c4af87;--on:#33261a;--dim:#5d4a33;--sun:#84431b;--onsun:#ffffff;--paper:#fbf4e4;--ink:#231e1a;--edge:#dccba8;--soft:#655c54;--red:#9c2f1c;--rule:#cdb990;--sel:#f3d48c;--sh:50,32,18}
+[data-theme=rice]{--desk:#cfe0bf;--desk2:#b5cba2;--on:#1d2b1b;--dim:#46593f;--sun:#2f6b34;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#2f6b34;--rule:#c9ced4;--sel:#d3ecb0;--sh:18,24,32}
+[data-theme=sky]{--desk:#cbdff0;--desk2:#afc9df;--on:#152536;--dim:#40566b;--sun:#1c5f9c;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#1c5f9c;--rule:#c9ced4;--sel:#bfe0fa;--sh:18,24,32}
+[data-theme=lotus]{--desk:#f3d3da;--desk2:#e3b9c3;--on:#3a1a24;--dim:#70444f;--sun:#b0214a;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#b0214a;--rule:#c9ced4;--sel:#ffd0da;--sh:18,24,32}
+[data-theme=cover]{--desk:#43322a;--desk2:#5f4a3e;--on:#f3e7d3;--dim:#c3ad98;--sun:#f6d55c;--onsun:#33241b;--paper:#ffffff;--ink:#231e1a;--edge:#ddd6cc;--soft:#655c54;--red:#bd2430;--rule:#cfc7bc;--sel:#ffe08a;--sh:50,32,18}
+[data-theme=leaf]{--desk:#24402d;--desk2:#3a5c44;--on:#e9f2df;--dim:#a9c3a6;--sun:#edcb4c;--onsun:#23331f;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#2f6b34;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
+[data-theme=night]{--desk:#13233a;--desk2:#2a3d58;--on:#dfe9f5;--dim:#9db1c8;--sun:#93cdf5;--onsun:#10283d;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#1c5f9c;--rule:#c9ced4;--sel:#bfe0fa;--sh:18,24,32}
+[data-theme=grey]{--desk:#3a3d40;--desk2:#54585c;--on:#eceeee;--dim:#b9bec1;--sun:#f0d264;--onsun:#2a2718;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
+[data-theme=black]{--desk:#000000;--desk2:#2a2a2a;--on:#e0e0e0;--dim:#9c9c9c;--sun:#e6e6e6;--onsun:#111111;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
 
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -166,7 +168,8 @@ dialog::backdrop{background:rgba(20,12,8,.55)}
 /* theme picker */
 #themes{position:fixed;inset:max(56px,calc(50px + env(safe-area-inset-top))) max(8px,env(safe-area-inset-right)) auto auto;width:min(372px,calc(100vw - 16px));max-height:calc(100% - 64px);overflow-y:auto;border:1px solid var(--rule);border-radius:12px}
 #themes::backdrop{background:none}
-#themes div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 8px}
+#themes h3{padding:10px 12px 0;font-size:13px;font-weight:600;color:var(--soft)}
+#themes div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px 8px 8px}
 #themes button{display:grid;justify-items:center;gap:5px;padding:5px 0;border:0;border-radius:8px;background:none;font-size:12px;line-height:1.2;cursor:pointer}
 #themes i{display:grid;place-items:center;width:46px;height:46px;border:6px solid var(--desk);border-radius:8px;outline:1px solid rgba(128,128,128,.45);background:var(--paper);color:var(--ink);font:600 16px/1 Book,Georgia,serif}
 #themes [aria-pressed=true]{font-weight:700}
