@@ -134,6 +134,8 @@ a{color:inherit}
 .shade{position:absolute;left:0;top:0;width:60px;height:300vmax;transform-origin:0 50%;margin-top:-150vmax;background:linear-gradient(to right,rgba(var(--sh),.42),rgba(var(--sh),.14) 35%,transparent)}
 .gloss{position:absolute;left:0;top:0;width:90px;height:300vmax;transform-origin:0 50%;margin-top:-150vmax;background:linear-gradient(to right,rgba(var(--sh),.26),rgba(255,255,255,.22) 22%,rgba(var(--sh),.07) 55%,transparent)}
 
+.veil{position:absolute;inset:0;background:rgba(var(--sh),.3)}
+
 /* contents panel */
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper)}
 dialog::backdrop{background:rgba(20,12,8,.55)}
@@ -176,6 +178,9 @@ dialog::backdrop{background:rgba(20,12,8,.55)}
 #themes i{display:grid;place-items:center;width:46px;height:46px;border:6px solid var(--desk);border-radius:8px;outline:1px solid rgba(128,128,128,.45);background:var(--paper);color:var(--ink);font:600 16px/1 Book,Georgia,serif}
 #themes [aria-pressed=true]{font-weight:700}
 #themes [aria-pressed=true] i{outline:3px solid #e0a800;outline-offset:1px}
+
+#themes label{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-top:1px solid var(--rule);cursor:pointer}
+#themes input{width:20px;height:20px;accent-color:var(--red)}
 
 #photo{margin:auto;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#120d0a;color:#f3e7d3;cursor:zoom-out}
 #photo[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center}

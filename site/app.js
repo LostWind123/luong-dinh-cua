@@ -3,7 +3,6 @@ const $ = id => document.getElementById(id);
 const book = $('book'), stage = $('stage'), root = document.documentElement;
 const el = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; return e; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { } } };
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const GAP = 40, ZOOMS = [.8, .9, 1, 1.12, 1.25, 1.45, 1.7];
 
 let meta, N, text = [], loading = new Map();
@@ -11,7 +10,8 @@ let two, W, H, tw, th, zoom = +(store.get('zoom') ?? 2);
 let at = { p: 1, s: 0 };                // first visible leaf: page p, part s (a page splits into parts on small screens)
 let sizes = new Map(), leaves = new Map();
 let want = 0;                           // the page asked for, when it is the right-hand one of the pair
-let busy = null, lite = store.get('lite') === '1', slow = 0;
+let busy = null, slow = 0, lite = false; // lite: this visit's turns were too slow, use the light one
+let flip = store.get('flip') !== '0';   // the reader's own switch for the turn animation
 
 /* ---------- data ---------- */
 const slug = p => meta.labels[p - 1].toLowerCase().replace('ả', 'a').replace('ì', 'i').replace(' ', '-');
@@ -180,7 +180,7 @@ function settle(t, done) {               // glide to the finished (or cancelled)
     const u = Math.min(1, (now - t0) / ms), e = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2;
     t.put(x0 + (x1 - x0) * e, y0 + (t.cy - y0) * e + lift * far * Math.sin(Math.PI * e));
     if (u < 1) { t.raf = requestAnimationFrame(tick); return; }
-    if (gaps.length > 4 && gaps.sort((a, b) => a - b)[gaps.length >> 1] > 42 && ++slow > 1) { lite = true; store.set('lite', '1'); }   // too heavy for this device
+    if (gaps.length > 4) { slow = gaps.sort((a, b) => a - b)[gaps.length >> 1] > 42 ? slow + 1 : 0; lite = slow > 1; }   // too heavy for this device
     finish(t, done);
   };
   t.raf = requestAnimationFrame(tick);
@@ -191,12 +191,18 @@ function swing(to, dir) {                // light turn for slow devices: the she
   const t = Turn(to, dir), hinge = (e, right) => { e.style.transformOrigin = (right ? 0 : 100) + '% 50%'; };
   t.gloss.remove(); t.flap.style.clipPath = t.front.style.clipPath = t.flap.style.transform = ''; t.layer.querySelector('.well').remove();
   t.flap.classList.remove('flap'); t.flap.style.visibility = 'hidden';
-  const run = (e, from, till, ease) => e.animate([{ transform: from }, { transform: till }], { duration: two ? 190 : 260, easing: ease, fill: 'both' });
+  const run = (e, from, till, ease) => e.animate([{ transform: from }, { transform: till }], { duration: two ? 230 : 460, easing: ease, fill: 'both' });
   let anim; busy = t;
   const end = () => { t.stop = null; anim && anim.cancel(); finish(t, true); };
   t.stop = end;
-  if (!two) { anim = dir > 0 ? run(t.front, 'none', 'translateX(-102%)', 'ease-in') : run(t.front, 'translateX(-102%)', 'none', 'ease-out'); anim.onfinish = end; return; }
   const P = 'perspective(2200px) ';
+  if (!two) {                            // one page: it lifts and folds away over the left edge, as a leaf of a book does
+    const veil = el('veil'), up = P + 'rotateY(0)', gone = P + 'rotateY(-90deg)', on = dir > 0;
+    t.front.before(veil); hinge(t.front, true);
+    veil.animate([{ opacity: on ? 1 : 0 }, { opacity: on ? 0 : 1 }], { duration: 460, fill: 'both' });
+    anim = on ? run(t.front, up, gone, 'cubic-bezier(.45,.05,.75,.6)') : run(t.front, gone, up, 'cubic-bezier(.25,.4,.55,.95)');
+    anim.onfinish = end; return;
+  }
   hinge(t.front, dir > 0); hinge(t.flap, dir < 0);
   anim = run(t.front, P + 'rotateY(0)', P + `rotateY(${-90 * dir}deg)`, 'ease-in');
   anim.onfinish = () => { t.front.style.visibility = 'hidden'; t.flap.style.visibility = ''; const a = run(t.flap, P + `rotateY(${90 * dir}deg)`, P + 'rotateY(0)', 'ease-out'); anim.cancel(); anim = a; a.onfinish = end; };
@@ -205,7 +211,7 @@ function swing(to, dir) {                // light turn for slow devices: the she
 function move(to, dir) {
   if (!to) return;
   if (busy) busy.stop ? busy.stop() : finish(busy, false);
-  if (calm.matches) { at = to; draw(); return; }
+  if (!flip) { at = to; draw(); return; }
   if (lite) { swing(to, dir); return; }
   busy = Turn(to, dir); settle(busy, true);
 }
@@ -253,9 +259,10 @@ addEventListener('pointermove', e => {
     if (!drag.mouse && (Math.abs(dy) > Math.abs(dx) * .9 || e.timeStamp - drag.t > 450 || picked())) { drag = null; return; }
     const dir = dx < 0 ? 1 : -1;
     if (busy && busy.stop) busy.stop();
-    if (busy || (drag.mouse && drag.edge !== dir) || !ready(shown() - 3, shown() + 5)) { drag = null; return; }
+    if (busy || (drag.mouse && drag.edge !== dir)) { drag = null; return; }
+    if (!ready(shown() - 3, shown() + 5)) { drag = null; turn(dir); return; }   // turns as soon as the pages arrive
     const to = step(dir);
-    if (!to || lite || calm.matches) { drag = null; if (to) move(to, dir); return; }
+    if (!to || lite || !flip) { drag = null; if (to) move(to, dir); return; }
     drag.turn = busy = Turn(to, dir); drag.turn.cy = drag.top ? 0 : H; drag.dir = dir; drag.vx = 0; drag.lx = e.clientX; drag.lt = e.timeStamp;
     ask++; want = 0;
   }
@@ -361,7 +368,9 @@ function paint(t) {
   document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === t));
 }
 $('themes').innerHTML = Object.entries(THEMES).map(([group, list]) => `<h3>${group}</h3><div>` + Object.entries(list).map(([t, name]) =>
-  `<button data-pick="${t}"><i data-theme="${t}" aria-hidden="true">Aa</i>${name}</button>`).join('') + '</div>').join('');
+  `<button data-pick="${t}"><i data-theme="${t}" aria-hidden="true">Aa</i>${name}</button>`).join('') + '</div>').join('') + '<label><input type="checkbox" id="flip"> Hiệu ứng lật trang</label>';
+$('flip').checked = flip;
+$('flip').onchange = e => { flip = e.target.checked; store.set('flip', flip ? '1' : '0'); };
 $('theme').onclick = () => $('themes').showModal();
 $('themes').onclick = e => { const b = e.target.closest('[data-pick]'); if (b) { store.set('theme', b.dataset.pick); paint(b.dataset.pick); } else if (e.target === $('themes')) $('themes').close(); };
 paint(store.get('theme'));
