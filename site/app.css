@@ -1,9 +1,11 @@
 @font-face{font-family:Book;src:url(fonts/serif.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Title;src:url(fonts/title.woff2) format("woff2");font-display:swap}
 
-/* themes: the page is always light with dark text, as printed; only the surroundings are light or dark.
+/* themes: eight light pages with dark text, as printed, and two dark ones.
+   "only" stops browsers that force pages dark (Chrome's auto dark mode) from repainting the book.
    A data-theme on any element recolours it, so the picker's swatches show the real colours. */
-:root{color-scheme:light}
+:root{color-scheme:only light}
+:root:is([data-theme=night],[data-theme=black]){color-scheme:only dark}
 :root,[data-theme=white]{--desk:#dfe2e6;--desk2:#c8cdd3;--on:#20252a;--dim:#505860;--sun:#bd2430;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
 [data-theme=ivory]{--desk:#d8c6a3;--desk2:#c4af87;--on:#33261a;--dim:#5d4a33;--sun:#84431b;--onsun:#ffffff;--paper:#fbf4e4;--ink:#231e1a;--edge:#dccba8;--soft:#655c54;--red:#9c2f1c;--rule:#cdb990;--sel:#f3d48c;--sh:50,32,18}
 [data-theme=rice]{--desk:#cfe0bf;--desk2:#b5cba2;--on:#1d2b1b;--dim:#46593f;--sun:#2f6b34;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#2f6b34;--rule:#c9ced4;--sel:#d3ecb0;--sh:18,24,32}
@@ -11,9 +13,9 @@
 [data-theme=lotus]{--desk:#f3d3da;--desk2:#e3b9c3;--on:#3a1a24;--dim:#70444f;--sun:#b0214a;--onsun:#ffffff;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#b0214a;--rule:#c9ced4;--sel:#ffd0da;--sh:18,24,32}
 [data-theme=cover]{--desk:#43322a;--desk2:#5f4a3e;--on:#f3e7d3;--dim:#c3ad98;--sun:#f6d55c;--onsun:#33241b;--paper:#ffffff;--ink:#231e1a;--edge:#ddd6cc;--soft:#655c54;--red:#bd2430;--rule:#cfc7bc;--sel:#ffe08a;--sh:50,32,18}
 [data-theme=leaf]{--desk:#24402d;--desk2:#3a5c44;--on:#e9f2df;--dim:#a9c3a6;--sun:#edcb4c;--onsun:#23331f;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#2f6b34;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
-[data-theme=night]{--desk:#13233a;--desk2:#2a3d58;--on:#dfe9f5;--dim:#9db1c8;--sun:#93cdf5;--onsun:#10283d;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#1c5f9c;--rule:#c9ced4;--sel:#bfe0fa;--sh:18,24,32}
+[data-theme=night]{--desk:#0c131d;--desk2:#212d3d;--on:#d6e2f0;--dim:#8da0b5;--sun:#8fc4f2;--onsun:#0e2235;--paper:#16202d;--ink:#cfdae6;--edge:#2c3a4b;--soft:#92a3b5;--red:#8fc4f2;--rule:#364658;--sel:#2c5a86;--sh:0,0,0}
 [data-theme=grey]{--desk:#3a3d40;--desk2:#54585c;--on:#eceeee;--dim:#b9bec1;--sun:#f0d264;--onsun:#2a2718;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
-[data-theme=black]{--desk:#000000;--desk2:#2a2a2a;--on:#e0e0e0;--dim:#9c9c9c;--sun:#e6e6e6;--onsun:#111111;--paper:#ffffff;--ink:#1b1d20;--edge:#d5d9de;--soft:#5c636b;--red:#bd2430;--rule:#c9ced4;--sel:#ffe08a;--sh:18,24,32}
+[data-theme=black]{--desk:#000000;--desk2:#262626;--on:#d0d0d0;--dim:#949494;--sun:#d0d0d0;--onsun:#111111;--paper:#000000;--ink:#c8c8c8;--edge:#2e2e2e;--soft:#949494;--red:#e98a80;--rule:#3a3a3a;--sel:#4d4d4d;--sh:0,0,0}
 
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -166,10 +168,10 @@ dialog::backdrop{background:rgba(20,12,8,.55)}
 .note{padding:18px}
 
 /* theme picker */
-#themes{position:fixed;inset:max(56px,calc(50px + env(safe-area-inset-top))) max(8px,env(safe-area-inset-right)) auto auto;width:min(372px,calc(100vw - 16px));max-height:calc(100% - 64px);overflow-y:auto;border:1px solid var(--rule);border-radius:12px}
+#themes{position:fixed;inset:max(56px,calc(50px + env(safe-area-inset-top))) max(8px,env(safe-area-inset-right)) auto auto;width:min(320px,calc(100vw - 16px));max-height:calc(100% - 64px);overflow-y:auto;border:1px solid var(--rule);border-radius:12px}
 #themes::backdrop{background:none}
 #themes h3{padding:10px 12px 0;font-size:13px;font-weight:600;color:var(--soft)}
-#themes div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px 8px 8px}
+#themes div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 8px 8px}
 #themes button{display:grid;justify-items:center;gap:5px;padding:5px 0;border:0;border-radius:8px;background:none;font-size:12px;line-height:1.2;cursor:pointer}
 #themes i{display:grid;place-items:center;width:46px;height:46px;border:6px solid var(--desk);border-radius:8px;outline:1px solid rgba(128,128,128,.45);background:var(--paper);color:var(--ink);font:600 16px/1 Book,Georgia,serif}
 #themes [aria-pressed=true]{font-weight:700}

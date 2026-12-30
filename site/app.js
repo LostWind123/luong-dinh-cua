@@ -351,9 +351,9 @@ $('jump').onsubmit = e => {
 function resize() { if (busy) busy.stop ? busy.stop() : finish(busy, false); const p = want || shown(), old = fit(p), part = at.p === p ? at.s / old.n : 0; layout(); want = p; at = open(p); const n = fit(p).n; if (at.p === p && n > 1) at.s = Math.min(n - 1, Math.floor(part * n + .01)); draw(); }
 const setZoom = d => { const z = Math.max(0, Math.min(ZOOMS.length - 1, zoom + d)); if (z === zoom) return toast(d > 0 ? 'Đã là cỡ chữ lớn nhất.' : 'Đã là cỡ chữ nhỏ nhất.'); zoom = z; store.set('zoom', z); resize(); };
 $('smaller').onclick = () => setZoom(-1); $('bigger').onclick = () => setZoom(1);
-const THEMES = {                        // light or dark is the desk around the book; the page itself stays light
-  'Nền sáng': { white: 'Trắng', ivory: 'Giấy ngà', rice: 'Đồng lúa', sky: 'Trời xanh', lotus: 'Hồng sen' },
-  'Nền tối': { cover: 'Bìa sách', leaf: 'Xanh lá', night: 'Đêm xanh', grey: 'Xám', black: 'Đen' },
+const THEMES = {
+  'Trang sáng, chữ tối': { white: 'Trắng', ivory: 'Giấy ngà', rice: 'Đồng lúa', sky: 'Trời xanh', lotus: 'Hồng sen', cover: 'Bìa sách', leaf: 'Xanh lá', grey: 'Xám' },
+  'Trang tối, chữ sáng': { night: 'Đêm xanh', black: 'Đen' },
 };
 function paint(t) {
   if (!Object.values(THEMES).some(g => g[t])) t = 'white';
@@ -386,5 +386,9 @@ addEventListener('hashchange', () => { const p = fromHash(); if (p) go(p); });
   let size = stage.clientWidth + 'x' + stage.clientHeight, timer;
   new ResizeObserver(() => { const s = stage.clientWidth + 'x' + stage.clientHeight; if (s === size || document.activeElement === $('num')) return; clearTimeout(timer); timer = setTimeout(() => { size = s; resize(); }, 120); }).observe(stage);
   if (document.fonts) document.fonts.ready.then(() => { if (!drag) resize(); });
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const sw = navigator.serviceWorker, had = sw.controller;     // a new version found while opening is shown at once
+    sw.addEventListener('controllerchange', () => { if (had && performance.now() < 15000) location.reload(); });
+    sw.register('sw.js').catch(() => { });
+  }
 })();
